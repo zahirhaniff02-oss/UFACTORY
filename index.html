@@ -78,7 +78,7 @@
                                     Live Sheet Sync
                                 </span>
                             </div>
-                            <p class="text-xs text-slate-400 font-mono">Shenzhen Factory &rarr; U.S. &amp; Worldwide Order Tracking</p>
+                            <p class="text-xs text-slate-400 font-mono">Shenzhen HQ &rarr; UFACTORY U.S. (NYC) &rarr; Customer Delivery</p>
                         </div>
                     </div>
 
@@ -88,7 +88,7 @@
                             Shenzhen HQ: <strong id="clock-sz" class="text-white">--:--</strong>
                         </span>
                         <span class="text-slate-600">|</span>
-                        <span>US East: <strong id="clock-us" class="text-white">--:--</strong></span>
+                        <span>UFACTORY U.S. (NYC): <strong id="clock-us" class="text-white">--:--</strong></span>
                     </div>
                 </div>
 
@@ -134,9 +134,9 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                         <h2 class="text-sm font-bold text-slate-900">Track Any UFACTORY Shipping Order</h2>
-                        <p class="text-xs text-slate-500">Search by UF Order #, Robot Serial #, Courier Tracking #, Control Box SN, Carton #, or Product Name.</p>
+                        <p class="text-xs text-slate-500">Orders ship from Shenzhen HQ &rarr; UFACTORY U.S. (262 W 38th Street #607, New York, NY 10018) &rarr; Customer. Search by UF Order #, Serial #, Courier AWB, Control Box SN, Carton #, or Product.</p>
                     </div>
-                    <span class="font-mono text-[11px] text-orange-600 font-semibold">Support: support@ufactory.cc</span>
+                    <span class="font-mono text-[11px] text-orange-600 font-semibold shrink-0">Support: support@ufactory.cc</span>
                 </div>
 
                 <form id="order-search-form" onsubmit="handleOrderSearch(event)" class="flex flex-col sm:flex-row gap-3">
@@ -174,7 +174,7 @@
                                     <th class="py-2 px-3">Serial # (Tracking)</th>
                                     <th class="py-2 px-3">Product</th>
                                     <th class="py-2 px-3">Courier &amp; AWB</th>
-                                    <th class="py-2 px-3">Ship / Recv Date</th>
+                                    <th class="py-2 px-3">Ship / NYC Recv</th>
                                     <th class="py-2 px-3 text-right">Status</th>
                                 </tr>
                             </thead>
@@ -187,7 +187,7 @@
             <!-- Two-Column Tracker Detail + UFACTORY ai Chat -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-                <!-- LEFT COLUMN (7 cols): Full Shipment Details, Hardware Info, Stepper & Log -->
+                <!-- LEFT COLUMN (7 cols): Full Shipment Details, U.S. Facility Status, Hardware Info, 6-Step Stepper & Log -->
                 <div class="lg:col-span-7 space-y-5">
                     <div id="tracker-main-card" class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden transition-all">
 
@@ -224,7 +224,7 @@
                                         <span id="tracker-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border"></span>
                                     </div>
                                     <p id="tracker-product-name" class="text-base font-bold text-orange-300 mt-1">UFACTORY Lite 6 Kit</p>
-                                    <p id="tracker-route" class="text-xs text-slate-300 mt-0.5 font-mono">Origin: Shenzhen, China &rarr; UFACTORY U.S. Hub</p>
+                                    <p id="tracker-route" class="text-xs text-slate-300 mt-0.5 font-mono leading-relaxed">Shenzhen HQ &rarr; UFACTORY U.S. (262 W 38th St #607, NY) &rarr; Customer</p>
 
                                     <!-- Expected Arrival & Serial Box -->
                                     <div class="mt-3.5 bg-slate-900/90 border border-orange-500/60 rounded-lg px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
@@ -279,19 +279,72 @@
                                 </div>
                             </div>
 
-                            <!-- 5-Step Shipping Progress -->
+                            <!-- UFACTORY U.S. Facility Handoff Card (Two-Leg Fulfillment Visibility) -->
+                            <div id="us-hub-card" class="rounded-xl border-2 border-slate-200 bg-slate-50 p-4 space-y-3.5">
+                                <div class="flex flex-wrap items-start justify-between gap-2">
+                                    <div class="flex items-start gap-2.5">
+                                        <div class="w-8 h-8 rounded-lg bg-slate-900 text-orange-400 flex items-center justify-center shrink-0 mt-0.5">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500 font-bold">U.S. Distribution &amp; Intake Facility</div>
+                                            <h3 class="text-xs sm:text-sm font-bold text-slate-900">UFACTORY America &bull; New York Hub</h3>
+                                            <p class="text-xs font-mono text-slate-600 mt-0.5">262 W 38th Street #607, New York, NY 10018</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col items-end gap-1">
+                                        <span id="us-hub-received-flag" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-mono font-extrabold border"></span>
+                                        <span id="us-hub-status-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border"></span>
+                                    </div>
+                                </div>
+
+                                <p id="us-hub-status-desc" class="text-xs text-slate-700 leading-relaxed"></p>
+
+                                <!-- Visual Two-Leg Transit & Facility Check-In Flow -->
+                                <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 pt-1 text-[11px] items-center">
+                                    <div id="hub-leg-cn" class="rounded-lg border px-2.5 py-2 bg-white">
+                                        <div class="font-mono text-[9px] uppercase text-slate-400 font-bold">Origin</div>
+                                        <div class="font-semibold text-slate-800 mt-0.5 truncate">Shenzhen HQ</div>
+                                    </div>
+
+                                    <div id="hub-transit-1" class="rounded-lg border px-2 py-2 text-center bg-white">
+                                        <div class="font-mono text-[9px] uppercase font-bold">Transit 1</div>
+                                        <div class="font-mono text-[10px] font-bold mt-0.5">CN &rarr; NYC</div>
+                                    </div>
+
+                                    <div id="hub-leg-us" class="rounded-lg border px-2.5 py-2 bg-white">
+                                        <div class="font-mono text-[9px] uppercase text-orange-600 font-bold">U.S. Facility</div>
+                                        <div class="font-semibold text-slate-900 mt-0.5 truncate">NYC (262 W 38th)</div>
+                                    </div>
+
+                                    <div id="hub-transit-2" class="rounded-lg border px-2 py-2 text-center bg-white">
+                                        <div class="font-mono text-[9px] uppercase font-bold">Transit 2</div>
+                                        <div class="font-mono text-[10px] font-bold mt-0.5">NYC &rarr; You</div>
+                                    </div>
+
+                                    <div id="hub-leg-cust" class="rounded-lg border px-2.5 py-2 bg-white">
+                                        <div class="font-mono text-[9px] uppercase text-slate-400 font-bold">Destination</div>
+                                        <div id="hub-leg-cust-dest" class="font-semibold text-slate-800 mt-0.5 truncate">Customer</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 6-Step Shipping Progress -->
                             <div>
                                 <div class="flex items-center justify-between mb-3.5">
                                     <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-600">End-to-End Shipping Milestones</h3>
-                                    <span id="tracker-stage-counter" class="text-xs font-mono font-bold text-orange-600">Stage 4 of 5</span>
+                                    <span id="tracker-stage-counter" class="text-xs font-mono font-bold text-orange-600">Stage 3 of 6</span>
                                 </div>
-                                <div id="tracker-stepper" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5"></div>
+                                <div id="tracker-stepper" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
                             </div>
 
                             <!-- Live Shipping & Customs Log -->
                             <div class="pt-5 border-t border-slate-200">
                                 <div class="flex items-center justify-between mb-3">
-                                    <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-600">Factory, Customs &amp; Courier Scan Log</h3>
+                                    <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-600">Factory, U.S. Hub &amp; Courier Scan Log</h3>
                                     <span class="gloss-gray font-mono text-[10px] px-2 py-0.5 rounded border border-slate-300 text-slate-700 font-bold">SHEET SYNCED</span>
                                 </div>
                                 <ul id="tracker-updates-log" class="space-y-2.5"></ul>
@@ -331,6 +384,9 @@
                         <div class="px-3.5 py-2.5 bg-white border-t border-slate-200">
                             <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1.5">Shipping Quick Prompts</div>
                             <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="sendQuickReply('Has my order reached the UFACTORY U.S. facility in New York?')" class="gloss-gray text-xs px-2.5 py-1 rounded-full border border-slate-300 text-slate-700 hover:text-slate-900 cursor-pointer">
+                                    U.S. Facility Status
+                                </button>
                                 <button type="button" onclick="sendQuickReply('When will my order arrive?')" class="gloss-gray text-xs px-2.5 py-1 rounded-full border border-slate-300 text-slate-700 hover:text-slate-900 cursor-pointer">
                                     Arrival date
                                 </button>
@@ -349,7 +405,7 @@
                         <form onsubmit="handleChatSubmit(event)" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
                             <input id="chat-input"
                                    type="text"
-                                   placeholder="Ask about any order #, serial #, IP, courier, or delay..."
+                                   placeholder="Ask about NYC U.S. hub status, order #, serial #, IP, or courier..."
                                    class="flex-1 px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500/40 focus:border-orange-500" />
                             <button type="submit" class="uf-orange px-4 py-2 text-white text-sm font-bold rounded-lg transition-all cursor-pointer shrink-0">
                                 Send
@@ -417,10 +473,12 @@
             <!-- AUTHENTICATED ADMIN DASHBOARD CONTENT -->
             <div id="admin-dashboard-content" class="hidden space-y-6">
                 <div class="bg-slate-900 text-white border border-slate-800 rounded-xl px-5 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-                    <div class="flex items-center gap-2.5 text-xs">
+                    <div class="flex flex-wrap items-center gap-2.5 text-xs">
                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
                         <span class="font-mono text-slate-300">Authenticated Admin:</span>
                         <strong id="admin-session-email" class="font-mono text-orange-300">admin@ufactory.cc</strong>
+                        <span class="text-slate-600 hidden sm:inline">|</span>
+                        <span class="font-mono text-[11px] text-slate-400 hidden sm:inline">U.S. Hub: 262 W 38th St #607, NY 10018</span>
                     </div>
                     <button type="button" onclick="handleAdminLogout()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-mono font-semibold text-slate-200 hover:text-white transition-all cursor-pointer">
                         Sign Out &amp; Lock
@@ -436,15 +494,15 @@
                     </div>
 
                     <div class="uf-orange-soft border border-orange-300 rounded-xl p-4 shadow-sm">
-                        <div class="font-mono text-[11px] uppercase tracking-wider text-orange-800 font-bold">On the Way</div>
+                        <div class="font-mono text-[11px] uppercase tracking-wider text-orange-800 font-bold">En Route to U.S. Hub</div>
                         <div id="kpi-ontheway-orders" class="text-2xl font-mono font-extrabold text-orange-600 mt-1">0</div>
-                        <div class="text-xs text-slate-700 mt-1">In international transit</div>
+                        <div class="text-xs text-slate-700 mt-1">Shenzhen &rarr; NYC Facility</div>
                     </div>
 
                     <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
                         <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Pending Shipping</div>
                         <div id="kpi-pending-orders" class="text-2xl font-mono font-extrabold text-amber-600 mt-1">0</div>
-                        <div class="text-xs text-slate-500 mt-1">Queued at Shenzhen Factory</div>
+                        <div class="text-xs text-slate-500 mt-1">Queued at Shenzhen HQ</div>
                     </div>
 
                     <div class="bg-slate-900 text-white border border-slate-800 rounded-xl p-4 shadow-sm">
@@ -459,7 +517,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h2 class="text-sm font-bold text-slate-900">Import Full Google Sheet (CSV / TSV)</h2>
-                            <p class="text-xs text-slate-600">Export your Google Sheet as <strong>.csv</strong> or <strong>.tsv</strong> (File &rarr; Download) and upload it here to load all 700+ rows instantly.</p>
+                            <p class="text-xs text-slate-600">Export your Google Sheet as <strong>.csv</strong> or <strong>.tsv</strong> (File &rarr; Download) and upload it here to load all rows instantly.</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <label class="uf-orange px-3.5 py-2 text-white text-xs font-bold rounded-lg cursor-pointer">
@@ -478,7 +536,7 @@
                     <div class="bg-slate-900 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h2 class="text-sm font-bold">Owner / Admin Shipping Order Manager</h2>
-                            <p class="text-xs text-slate-300">Filter and edit any order's stage, courier, Serial # (Tracking), status, or ETA. Changes sync live to the Customer View.</p>
+                            <p class="text-xs text-slate-300">Update any order's stage (Shenzhen HQ &rarr; NYC U.S. Facility &rarr; Customer), courier, Serial #, status, or ETA. Changes sync live to the Customer View.</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <input id="admin-search-input" type="text" oninput="renderAdmin()" placeholder="Filter orders..." class="px-3 py-1.5 text-xs bg-slate-800 border border-slate-700 rounded-lg text-white font-mono w-44" />
@@ -500,7 +558,7 @@
                             <option value="xArm Gripper">xArm Gripper</option>
                         </select>
                         <input id="new-order-email" type="email" placeholder="Customer Email" value="sales@ufactory.cc" required class="px-2.5 py-2 bg-white border border-slate-300 rounded-lg" />
-                        <input id="new-order-dest" type="text" placeholder="Destination (e.g. New York, NY)" required class="px-2.5 py-2 bg-white border border-slate-300 rounded-lg" />
+                        <input id="new-order-dest" type="text" placeholder="Final Customer Dest (e.g. Boston, MA)" required class="px-2.5 py-2 bg-white border border-slate-300 rounded-lg" />
                         <input id="new-order-tracking" type="text" placeholder="Serial # (e.g. XI130511P67A99)" required class="px-2.5 py-2 bg-white border border-slate-300 rounded-lg font-mono" />
                         <button type="submit" class="uf-orange px-3 py-2 text-white font-bold rounded-lg transition-all cursor-pointer">
                             Create &amp; Sync
@@ -512,10 +570,10 @@
                             <thead class="sticky top-0 z-10">
                                 <tr class="gloss-gray border-b border-slate-200 font-mono text-[11px] uppercase tracking-wider text-slate-600">
                                     <th class="py-3 px-4">UF Order &amp; Product</th>
-                                    <th class="py-3 px-4">Shipping Stage (1&ndash;5)</th>
+                                    <th class="py-3 px-4">Shipping Stage (1&ndash;6)</th>
                                     <th class="py-3 px-4">Courier &amp; Serial # (Tracking)</th>
                                     <th class="py-3 px-4">Status</th>
-                                    <th class="py-3 px-4">Expected Arrival / Recv Date</th>
+                                    <th class="py-3 px-4">Expected Arrival / Hub Date</th>
                                     <th class="py-3 px-4 text-right">Sync</th>
                                 </tr>
                             </thead>
@@ -544,9 +602,9 @@
         <section id="view-faq" class="hidden space-y-6">
             <div class="uf-dark-banner text-white rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h2 class="text-base font-bold">UFACTORY Shipping, Customs &amp; Product FAQ</h2>
+                    <h2 class="text-base font-bold">UFACTORY Shipping, U.S. Hub &amp; Product FAQ</h2>
                     <p class="text-xs sm:text-sm text-slate-300 mt-1">
-                        Indexed by UFACTORY ai to answer international shipping, customs clearance, and hardware questions 24/7. Direct help: <span class="text-orange-400 font-mono">support@ufactory.cc</span>.
+                        Indexed by UFACTORY ai to answer Shenzhen-to-NYC U.S. Hub shipping, customs clearance, and hardware questions 24/7. Direct help: <span class="text-orange-400 font-mono">support@ufactory.cc</span>.
                     </p>
                 </div>
                 <button type="button" onclick="switchView('customer')" class="uf-orange px-4 py-2 text-white text-xs font-bold rounded-lg transition-all cursor-pointer shrink-0">
@@ -555,7 +613,7 @@
             </div>
 
             <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
-                <input id="faq-search-input" type="text" oninput="renderFAQs()" placeholder="Search shipping FAQs (e.g., Shenzhen, customs, Serial #, Lite 6, xArm 6, warranty)..."
+                <input id="faq-search-input" type="text" oninput="renderFAQs()" placeholder="Search shipping FAQs (e.g., New York, 262 W 38th, U.S. facility, Shenzhen, Serial #, Lite 6)..."
                        class="w-full px-4 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500/40 focus:border-orange-500" />
                 <div id="faq-category-pills" class="flex flex-wrap gap-2"></div>
             </div>
@@ -568,8 +626,9 @@
     <!-- ==================== FOOTER ==================== -->
     <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 mt-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-            <div class="font-mono font-semibold text-white">
+            <div class="font-mono font-semibold text-white text-center sm:text-left">
                 UFACTORY Global Shipping Prototype &bull; <span class="text-orange-400">support@ufactory.cc</span>
+                <div class="text-[11px] font-normal text-slate-400 mt-0.5">U.S. Facility: 262 W 38th Street #607, New York, NY 10018</div>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
                 <span><strong class="text-white">Dristi and Tatium</strong> &mdash; Project Managers</span>
@@ -593,6 +652,12 @@
       password: 'UFACTORY2026!',
     };
 
+    const US_FACILITY = {
+      name: 'UFACTORY U.S. Facility',
+      address: '262 W 38th Street #607, New York, NY 10018',
+      short: '262 W 38th St #607, New York, NY 10018',
+    };
+
     const PRODUCT_IMAGES = {
       xarm6: 'https://media.licdn.com/dms/image/v2/D4D05AQHNGP-wDWVt0g/feedshare-thumbnail_720_1280/feedshare-thumbnail_720_1280/0/1724923953154?e=2147483647&v=beta&t=iyf6khZIC7Y4a6pwJJEJ6Bv4a7OZc9AVASvgylPdJSc',
       lite6: 'https://eu.robotshop.com/cdn/shop/files/xarm6-lite-kit-01a.webp?v=1762949799&width=1024',
@@ -609,17 +674,16 @@
     }
 
     const STAGES = [
-      { id: 1, label: 'Order Confirmed' },
-      { id: 2, label: 'Shenzhen Production' },
-      { id: 3, label: 'QA & Export Customs' },
-      { id: 4, label: 'International Transit' },
-      { id: 5, label: 'Received / Delivered' },
+      { id: 1, label: 'Order Confirmed', sub: 'Shenzhen HQ' },
+      { id: 2, label: 'Shenzhen Production', sub: 'Assembly & QA' },
+      { id: 3, label: 'Intl. Transit to U.S.', sub: 'China → New York' },
+      { id: 4, label: 'Arrived at UFACTORY U.S.', sub: '262 W 38th St #607, NY' },
+      { id: 5, label: 'Shipped to Customer', sub: 'Dispatched from NYC' },
+      { id: 6, label: 'Delivered to Customer', sub: 'Final Delivery' },
     ];
 
-    // BUILT-IN REAL ORDERS FROM YOUR GOOGLE SHEET (All On the Way, Pending Shipping, Missing, + Key Received Orders)
-    // Format: [ufOrder, serial, controlBoxSN, ip, carton, shipDate, courierAWB, courier, status, orderDate, product, recvDate, notes]
+    // BUILT-IN REAL ORDERS FROM YOUR GOOGLE SHEET
     const SHEET_SEED_ROWS = [
-      // --- ON THE WAY (Active International Transit) ---
       ['S2026110006A', 'LI100611266F1C', 'DL10001126001C', '192.168.1.173', 'UF1900261019B', '11/30/2026', '385614423274', 'FedEx', 'On the way', '2026-11-13', 'UFACTORY Lite 6 Kit', '', 'Includes Gripper LG100011260056 & Vacuum LS100109260027'],
       ['S2026110006B', 'LI100611266F1D', 'DL10001126001D', '192.168.1.150', 'UF1900261019C', '11/30/2026', '385614423274', 'FedEx', 'On the way', '2026-11-13', 'UFACTORY Lite 6 Kit', '', 'Includes Gripper LG100011260028 & Vacuum LS10010926002B'],
       ['S2026110006C', 'LI100611266F27', 'DL100011260025', '192.168.1.153', 'UF1900261019D', '11/30/2026', '385614423274', 'FedEx', 'On the way', '2026-11-13', 'UFACTORY Lite 6 Kit', '', 'Includes Gripper LG10001126002E & Vacuum LS100109260028'],
@@ -655,33 +719,56 @@
       ['S2026070005B', 'XF130506P66A02', 'AC130405A6004C', '192.168.1.203', 'UF190026070BA', '7/27/2026', '1846021763', 'DHL', 'On the way', '2026-7-6', 'xArm 5 (AC)', '', ''],
       ['S2025070001A', 'LI100606255F11', 'DL100006250055', '192.168.1.182', 'UF190025070028', '8/1/2025', '6111076664', 'UPS', 'On the way', '2025-7-27', 'UFACTORY Lite 6 Kit', '', ''],
       ['S2025070001L', 'LI100606255F17', 'DL100007250002', '192.168.1.154', 'UF190025070034', '8/1/2025', '6111076664', 'UPS', 'On the way', '2025-7-27', 'UFACTORY Lite 6 Kit', '', ''],
-
-      // --- PENDING SHIPPING (Queued at Shenzhen Factory) ---
-      ['S2026100025', 'PENDING-SN-025', '', '', '', '', '', 'TBD', 'Pending Shipping', '2026-10-19', 'UFACTORY 850 (AC) [Batch x5]', '', 'CUS032 — Queued for Shenzhen dispatch'],
-      ['S2026100018', 'PENDING-SN-018', '', '', '', '', '', 'TBD', 'Pending Shipping', '2026-10-9', 'UFACTORY 850 (AC) [Batch x5]', '', 'Queued at Shenzhen Factory'],
-      ['S2026100019', 'PENDING-SN-019', '', '', '', '', '', 'TBD', 'Pending Shipping', '2026-10-9', 'UFACTORY 850 (AC) [Batch x5]', '', 'Queued at Shenzhen Factory'],
-      ['S2026100008', 'PENDING-SN-008', '', '', '', '', '', 'TBD', 'Pending Shipping', '2026-10-6', 'UFACTORY 850 (AC) [Batch x5]', '', 'Queued at Shenzhen Factory'],
-      ['S2026110004', 'PENDING-SN-104', '', '', '', '', '', 'TBD', 'Pending Shipping', '2026-11-4', 'xArm 5 (AC) [Batch x5]', '', 'Queued at Shenzhen Factory'],
-      ['S2026110008', 'PENDING-SN-108', '', '', '', '', '', 'TBD', 'Pending Shipping', '2026-11-19', 'xArm 6 (AC) [Batch x5]', '', 'Queued at Shenzhen Factory'],
-      ['S2026110001', 'PENDING-SN-101', '', '', '', '', '', 'TBD', 'Pending Shipping', '2026-11-4', 'xArm Gripper [Batch x10]', '', 'Queued at Shenzhen Factory'],
-      ['UF-20261201', 'PENDING-SN-1201', '', '', '', '', '', 'TBD', 'Pending Shipping', '2026-12-1', 'UFACTORY Lite 6 Kit [Batch x10]', '', 'Ordered Dec 1, 2026 — Awaiting factory dispatch'],
-
-      // --- MISSING / EXCEPTION ---
-      ['S2025100005H', 'XI130510J56A2A', 'AC130409A5003E', '192.168.1.200', 'UF190025100011', '10/29/2025', '394711910585', 'FedEx', 'Missing', '2025-10-6', 'xArm 6 (AC)', '', 'FedEx lost this before it made it to UFUS'],
-      ['S2024100030', 'AG101103240106', '', '', 'UF190024100062', '11/7/2024', '281516566076', 'FedEx', 'Missing', '10/28/2024', 'xArm Gripper', '2024-11-12', 'Went missing from inventory'],
-
-      // --- RECENTLY RECEIVED / IN STOCK ---
-      ['S2026100007A', 'FX851011Q64E05', 'DC850006B6002D', '192.168.1.235', 'UF1900261015A', '11/19/2026', '385047294965', 'FedEx', 'In Stock', '2026-10-6', 'UFACTORY 850 (DC)', '11/25/2026', 'Received into U.S. inventory'],
-      ['S2026100007B', 'FX851011Q64B01', 'AC850008A60050', '192.168.1.224', 'UF1900261015B', '11/19/2026', '385047294965', 'FedEx', 'In Stock', '2026-10-6', 'UFACTORY 850 (AC)', '11/25/2026', 'Received into U.S. inventory'],
-      ['S2026100007C', 'FX851011Q64E03', 'AC850008A6004F', '192.168.1.226', 'UF1900261015C', '11/19/2026', '385047294965', 'FedEx', 'In Stock', '2026-10-6', 'UFACTORY 850 (AC)', '11/25/2026', 'Received into U.S. inventory'],
-      ['S2026100007D', 'FX851010Q64B1B', 'AC850008A6004B', '192.168.1.230', 'UF1900261015D', '11/19/2026', '385047294965', 'FedEx', 'In Stock', '2026-10-6', 'UFACTORY 850 (AC)', '11/25/2026', 'Received into U.S. inventory'],
-      ['S2026100007E', 'FX851011Q64X0D', 'AC850008A60042', '192.168.1.208', 'UF1900261015E', '11/19/2026', '385047294965', 'FedEx', 'In Stock', '2026-10-6', 'UFACTORY 850 (AC)', '11/24/2026', 'Received into U.S. inventory'],
-      ['S2026090001A', 'XF130510P67A03', 'AC130410A6004D', '192.168.1.218', 'UF19002610155', '11/19/2026', '385047227784', 'FedEx', 'In Stock', '2026-8-26', 'xArm 5 (AC)', '11/24/2026', 'Received into U.S. inventory'],
-      ['S2026100010A', 'XI130510P67A60', 'AC130410A60023', '192.168.1.238', 'UF19002610104', '11/11/2026', '384656694386', 'FedEx', 'In Stock', '2026-10-6', 'xArm 6 (AC)', '11/17/2026', 'Received into U.S. inventory'],
-      ['S2026090023E', 'XS130509P66E21', 'AC130409A60069', '192.168.1.207', 'UF19002609129', '10/9/2026', '878423893088', 'FedEx', 'In Stock', '2026-9-9', 'xArm 7 (AC)', '10/16/2026', 'Received into U.S. inventory'],
-      ['S2026100015', 'AL151109260007', 'MC13050926000D', '192.168.1.201', 'UF19002610072', '10/23/2026', '879261145940', 'FedEx', 'In Stock', '2026-10-5', 'xArm Linear Motor (1500mm)', '11/2/2026', 'Received into U.S. inventory'],
-      ['S2026100016', 'AL07110926000B', 'MC13050926000E', '192.168.1.206', 'UF19002610089', '10/28/2026', '879328131064', 'FedEx', 'In Stock', '2026-10-5', 'xArm Linear Motor (700mm)', '11/2/2026', 'Received into U.S. inventory'],
+      ['S2026100025', 'PENDING-SN-025', '', '', '', '', '', 'TBD', 'Pending Shipping', '2026-10-19', 'UFACTORY 850 (AC) [Batch x5]', '', 'CUS032 — Queued for Shenzhen dispatch to NYC U.S. Hub'],
+      ['S2026100018', 'PENDING-SN-018', '', '', '', '', '', 'TBD', 'Pending Shipping', '2026-10-9', 'UFACTORY 850 (AC) [Batch x5]', '', 'Queued at Shenzhen Factory for U.S. Hub dispatch'],
+      ['S2026100019', 'PENDING-SN-019', '', '', '', '', '', 'TBD', 'Pending Shipping', '2026-10-9', 'UFACTORY 850 (AC) [Batch x5]', '', 'Queued at Shenzhen Factory for U.S. Hub dispatch'],
+      ['S2026100008', 'PENDING-SN-008', '', '', '', '', '', 'TBD', 'Pending Shipping', '2026-10-6', 'UFACTORY 850 (AC) [Batch x5]', '', 'Queued at Shenzhen Factory for U.S. Hub dispatch'],
+      ['S2026110004', 'PENDING-SN-104', '', '', '', '', '', 'TBD', 'Pending Shipping', '2026-11-4', 'xArm 5 (AC) [Batch x5]', '', 'Queued at Shenzhen Factory for U.S. Hub dispatch'],
+      ['S2026110008', 'PENDING-SN-108', '', '', '', '', '', 'TBD', 'Pending Shipping', '2026-11-19', 'xArm 6 (AC) [Batch x5]', '', 'Queued at Shenzhen Factory for U.S. Hub dispatch'],
+      ['S2026110001', 'PENDING-SN-101', '', '', '', '', '', 'TBD', 'Pending Shipping', '2026-11-4', 'xArm Gripper [Batch x10]', '', 'Queued at Shenzhen Factory for U.S. Hub dispatch'],
+      ['UF-20261201', 'PENDING-SN-1201', '', '', '', '', '', 'TBD', 'Pending Shipping', '2026-12-1', 'UFACTORY Lite 6 Kit [Batch x10]', '', 'Ordered Dec 1, 2026 — Awaiting factory dispatch to NYC U.S. Hub'],
+      ['S2025100005H', 'XI130510J56A2A', 'AC130409A5003E', '192.168.1.200', 'UF190025100011', '10/29/2025', '394711910585', 'FedEx', 'Missing', '2025-10-6', 'xArm 6 (AC)', '', 'FedEx lost this before it made it to UFUS (262 W 38th St #607, NY)'],
+      ['S2024100030', 'AG101103240106', '', '', 'UF190024100062', '11/7/2024', '281516566076', 'FedEx', 'Missing', '10/28/2024', 'xArm Gripper', '2024-11-12', 'Went missing from U.S. facility inventory'],
+      ['S2026100007A', 'FX851011Q64E05', 'DC850006B6002D', '192.168.1.235', 'UF1900261015A', '11/19/2026', '385047294965', 'FedEx', 'In Stock', '2026-10-6', 'UFACTORY 850 (DC)', '11/25/2026', 'Received at UFACTORY U.S. Facility (NYC) — ready for customer shipment'],
+      ['S2026100007B', 'FX851011Q64B01', 'AC850008A60050', '192.168.1.224', 'UF1900261015B', '11/19/2026', '385047294965', 'FedEx', 'In Stock', '2026-10-6', 'UFACTORY 850 (AC)', '11/25/2026', 'Received at UFACTORY U.S. Facility (NYC) — ready for customer shipment'],
+      ['S2026100007C', 'FX851011Q64E03', 'AC850008A6004F', '192.168.1.226', 'UF1900261015C', '11/19/2026', '385047294965', 'FedEx', 'In Stock', '2026-10-6', 'UFACTORY 850 (AC)', '11/25/2026', 'Received at UFACTORY U.S. Facility (NYC) — ready for customer shipment'],
+      ['S2026100007D', 'FX851010Q64B1B', 'AC850008A6004B', '192.168.1.230', 'UF1900261015D', '11/19/2026', '385047294965', 'FedEx', 'In Stock', '2026-10-6', 'UFACTORY 850 (AC)', '11/25/2026', 'Received at UFACTORY U.S. Facility (NYC) — ready for customer shipment'],
+      ['S2026100007E', 'FX851011Q64X0D', 'AC850008A60042', '192.168.1.208', 'UF1900261015E', '11/19/2026', '385047294965', 'FedEx', 'In Stock', '2026-10-6', 'UFACTORY 850 (AC)', '11/24/2026', 'Received at UFACTORY U.S. Facility (NYC) — ready for customer shipment'],
+      ['S2026090001A', 'XF130510P67A03', 'AC130410A6004D', '192.168.1.218', 'UF19002610155', '11/19/2026', '385047227784', 'FedEx', 'In Stock', '2026-8-26', 'xArm 5 (AC)', '11/24/2026', 'Received at UFACTORY U.S. Facility (NYC) — ready for customer shipment'],
+      ['S2026100010A', 'XI130510P67A60', 'AC130410A60023', '192.168.1.238', 'UF19002610104', '11/11/2026', '384656694386', 'FedEx', 'In Stock', '2026-10-6', 'xArm 6 (AC)', '11/17/2026', 'Received at UFACTORY U.S. Facility (NYC) — ready for customer shipment'],
+      ['S2026090023E', 'XS130509P66E21', 'AC130409A60069', '192.168.1.207', 'UF19002609129', '10/9/2026', '878423893088', 'FedEx', 'In Stock', '2026-9-9', 'xArm 7 (AC)', '10/16/2026', 'Received at UFACTORY U.S. Facility (NYC) — ready for customer shipment'],
+      ['S2026100015', 'AL151109260007', 'MC13050926000D', '192.168.1.201', 'UF19002610072', '10/23/2026', '879261145940', 'FedEx', 'In Stock', '2026-10-5', 'xArm Linear Motor (1500mm)', '11/2/2026', 'Received at UFACTORY U.S. Facility (NYC) — ready for customer shipment'],
+      ['S2026100016', 'AL07110926000B', 'MC13050926000E', '192.168.1.206', 'UF19002610089', '10/28/2026', '879328131064', 'FedEx', 'In Stock', '2026-10-5', 'xArm Linear Motor (700mm)', '11/2/2026', 'Received at UFACTORY U.S. Facility (NYC) — ready for customer shipment'],
     ];
+
+    function computeStageAndEta(statusNorm, shipDate, recvDate) {
+      if (/pending/i.test(statusNorm)) {
+        return { stage: 2, eta: 'Awaiting Shenzhen Dispatch to UFACTORY U.S. (NYC)' };
+      }
+      if (/on the way/i.test(statusNorm)) {
+        return {
+          stage: 3,
+          eta: shipDate && shipDate !== '—'
+            ? `En Route to UFACTORY U.S. (NYC) • Shipped ${shipDate}`
+            : 'In Transit from Shenzhen HQ to UFACTORY U.S. (NYC)',
+        };
+      }
+      if (/shipped to customer/i.test(statusNorm)) {
+        return { stage: 5, eta: 'Dispatched from UFACTORY U.S. (NYC) to Customer' };
+      }
+      if (/delivered/i.test(statusNorm)) {
+        return { stage: 6, eta: recvDate && recvDate !== '—' ? `Delivered to Customer (${recvDate})` : 'Delivered to Customer' };
+      }
+      if (/missing|rma/i.test(statusNorm)) {
+        return { stage: 3, eta: 'Under Carrier Investigation (Before U.S. Hub Intake)' };
+      }
+      return {
+        stage: 4,
+        eta: recvDate && recvDate !== '—'
+          ? `Arrived at UFACTORY U.S. (NYC) ${recvDate} — Ready for Customer Dispatch`
+          : 'At UFACTORY U.S. (NYC) — Ready for Customer Dispatch',
+      };
+    }
 
     function buildOrderFromRow(row, idx) {
       const [ufOrder, serial, controlBox, ip, carton, shipDate, awb, courier, rawStatus, orderDate, product, recvDate, notes] = row;
@@ -689,26 +776,30 @@
       const primarySerial = (serial || '').split(/\r?\n/)[0].trim() || cleanId;
       const statusNorm = (rawStatus || 'In Stock').trim();
 
-      let stage = 5;
-      let eta = recvDate ? `Received ${recvDate}` : 'Delivered / In Stock';
-      let delayReason = '';
-
-      if (/pending/i.test(statusNorm)) {
-        stage = 2;
-        eta = 'Awaiting Shenzhen Dispatch';
-      } else if (/on the way/i.test(statusNorm)) {
-        stage = 4;
-        eta = shipDate ? `In Transit (Shipped ${shipDate})` : 'In International Transit';
-      } else if (/missing|rma/i.test(statusNorm)) {
-        stage = 4;
-        eta = 'Under Carrier Investigation';
-        delayReason = notes || 'Flagged as Missing/RMA in UFACTORY sheet. Operations notified.';
-      }
+      const { stage, eta } = computeStageAndEta(statusNorm, shipDate, recvDate);
+      const delayReason = /missing|rma/i.test(statusNorm)
+        ? (notes || 'Flagged as Missing/RMA in UFACTORY sheet. Operations notified.')
+        : '';
 
       const updates = [];
-      if (recvDate) updates.push({ time: recvDate, note: `Received into U.S. inventory (${statusNorm}).` });
-      if (shipDate) updates.push({ time: shipDate, note: `Shipped from Shenzhen via ${courier || 'Express'} (AWB: ${awb || 'N/A'} | Serial #: ${primarySerial} | Carton: ${carton || 'N/A'}).` });
-      if (orderDate) updates.push({ time: orderDate, note: `Order ${cleanId} confirmed for ${product || 'UFACTORY Hardware'}.` });
+      if (recvDate) {
+        updates.push({
+          time: recvDate,
+          note: `Arrived & checked in at ${US_FACILITY.name} (${US_FACILITY.address}) — ready for final shipment to customer (${statusNorm}).`,
+        });
+      }
+      if (shipDate) {
+        updates.push({
+          time: shipDate,
+          note: `Dispatched from Shenzhen HQ to ${US_FACILITY.name} (${US_FACILITY.address}) via ${courier || 'Express'} (AWB: ${awb || 'N/A'} | Serial #: ${primarySerial} | Carton: ${carton || 'N/A'}).`,
+        });
+      }
+      if (orderDate) {
+        updates.push({
+          time: orderDate,
+          note: `Order ${cleanId} confirmed at Shenzhen HQ for ${product || 'UFACTORY Hardware'}.`,
+        });
+      }
       if (notes) updates.unshift({ time: 'Sheet Note', note: notes });
       if (!updates.length) updates.push({ time: 'Synced', note: `Status: ${statusNorm}` });
 
@@ -716,8 +807,9 @@
         id: cleanId,
         product: product || 'UFACTORY Hardware',
         email: 'support@ufactory.cc',
-        origin: 'Shenzhen, China',
-        destination: 'UFACTORY U.S. Hub',
+        origin: 'Shenzhen HQ, China',
+        usHub: `${US_FACILITY.name} (${US_FACILITY.address})`,
+        destination: 'Customer Delivery Address',
         carrier: courier || 'TBD',
         awb: awb || '—',
         trackingNumber: primarySerial,
@@ -733,6 +825,7 @@
         delayReason,
         notes: notes || '',
         updates,
+        _usHubMigrated: true,
       };
     }
 
@@ -743,7 +836,23 @@
         try {
           const parsed = JSON.parse(saved);
           if (parsed && Object.keys(parsed).length > 0) {
+            let migratedAny = false;
+            Object.values(parsed).forEach((o) => {
+              if (!o._usHubMigrated) {
+                const mapped = computeStageAndEta(o.status, o.shipDate, o.recvDate);
+                o.stage = mapped.stage;
+                o.eta = mapped.eta;
+                o.origin = 'Shenzhen HQ, China';
+                o.usHub = `${US_FACILITY.name} (${US_FACILITY.address})`;
+                if (!o.destination || o.destination === 'UFACTORY U.S. Hub') {
+                  o.destination = 'Customer Delivery Address';
+                }
+                o._usHubMigrated = true;
+                migratedAny = true;
+              }
+            });
             orders = parsed;
+            if (migratedAny) persistOrders();
             return;
           }
         } catch (e) {}
@@ -768,9 +877,9 @@
         id: 'ALT-101',
         orderId: 'S2026110006A',
         customer: 'support@ufactory.cc',
-        type: 'In-Transit Monitor',
+        type: 'In-Transit to NYC Hub',
         status: 'On the way',
-        message: 'Batch S2026110006A–K (10x Lite 6 Kits, FedEx 385614423274) departed Shenzhen 11/30/2026.',
+        message: 'Batch S2026110006A–K (10x Lite 6 Kits, FedEx 385614423274) departed Shenzhen 11/30/2026 en route to UFACTORY U.S. (262 W 38th St #607, NY).',
         timestamp: 'Nov 30, 2026',
         resolved: false,
       },
@@ -780,7 +889,7 @@
         customer: 'support@ufactory.cc',
         type: 'Missing Shipment',
         status: 'Missing',
-        message: 'Serial # XI130510J56A2A (xArm 6 AC) marked Missing — FedEx lost unit before arriving at UFUS.',
+        message: 'Serial # XI130510J56A2A (xArm 6 AC) marked Missing — FedEx lost unit before arriving at UFACTORY U.S. (262 W 38th St #607, NY).',
         timestamp: 'Sheet Flag',
         resolved: false,
       },
@@ -789,24 +898,30 @@
     const faqs = [
       {
         id: 1,
-        category: 'Tracking by Serial #',
-        question: 'How do I track my shipment using the UFACTORY inventory sheet?',
-        answer: 'Search using your UF Order Number (e.g., S2026110006A), Robot Serial # (e.g., LI100611266F1C), Courier AWB (e.g., 385614423274), Control Box SN, or Carton Box # to see live milestones and hardware details.',
+        category: 'U.S. Facility (NYC)',
+        question: 'Does UFACTORY China ship directly to me, or through a U.S. facility first?',
+        answer: 'UFACTORY headquarters in Shenzhen, China does NOT ship directly to U.S. customers. Every order ships first from Shenzhen HQ to the UFACTORY U.S. Facility at 262 W 38th Street #607, New York, NY 10018. Once received and checked in at our New York facility (Stage 4), it is dispatched domestically to your final delivery address (Stages 5–6).',
       },
       {
         id: 2,
-        category: 'Shenzhen Production',
-        question: 'What does "Pending Shipping" mean?',
-        answer: 'Orders marked Pending Shipping are confirmed and queued at UFACTORY’s Shenzhen factory for final assembly, calibration QA, and courier handoff (typically 3–5 business days processing).',
+        category: 'Tracking by Serial #',
+        question: 'How do I know when my order has reached the UFACTORY U.S. facility?',
+        answer: 'Search using your UF Order # (e.g., S2026110006A), Robot Serial #, Courier AWB, Control Box SN, or Carton #. Check the U.S. Facility Handoff card and Stage 4 ("Arrived at UFACTORY U.S. — 262 W 38th St #607, NY") — orders marked "In Stock" or Stage 4+ have arrived in New York.',
       },
       {
         id: 3,
-        category: 'Customs & Carriers',
-        question: 'Which couriers deliver UFACTORY orders?',
-        answer: 'Shipments from Shenzhen dispatch via FedEx, DHL Express, or UPS. Once dispatched, the status updates to "On the way" with the assigned Serial #, Carton Box #, and Courier AWB.',
+        category: 'Shenzhen Production',
+        question: 'What does "Pending Shipping" mean?',
+        answer: 'Orders marked Pending Shipping are confirmed and queued at UFACTORY’s Shenzhen factory for final assembly, calibration QA, and courier handoff to our New York U.S. facility (typically 3–5 business days processing).',
       },
       {
         id: 4,
+        category: 'Customs & Carriers',
+        question: 'Which couriers deliver UFACTORY orders?',
+        answer: 'International shipments from Shenzhen HQ to UFACTORY U.S. (262 W 38th Street #607, New York, NY 10018) dispatch via FedEx, DHL Express, or UPS. After U.S. intake and inspection in New York, your order is forwarded to your delivery address.',
+      },
+      {
+        id: 5,
         category: 'Support & Warranty',
         question: 'Who do I contact for missing or damaged shipments?',
         answer: 'Report lost or transit-damaged shipments within 2 days of delivery with photos to support@ufactory.cc (sales inquiries: sales@ufactory.cc), or escalate directly to a Human Agent in chat.',
@@ -1036,6 +1151,7 @@
       if (s.includes('delay') || s.includes('missing') || s.includes('rma')) return 'uf-orange text-white border-orange-400';
       if (s.includes('on the way')) return 'bg-sky-500/20 text-sky-300 border-sky-400/50';
       if (s.includes('pending')) return 'bg-amber-500/20 text-amber-300 border-amber-400/50';
+      if (s.includes('shipped to customer')) return 'bg-indigo-500/20 text-indigo-300 border-indigo-400/50';
       return 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50';
     }
 
@@ -1044,7 +1160,76 @@
       if (s.includes('delay') || s.includes('missing') || s.includes('rma')) return 'bg-red-100 text-red-800 border-red-200';
       if (s.includes('on the way')) return 'bg-sky-100 text-sky-800 border-sky-200';
       if (s.includes('pending')) return 'bg-amber-100 text-amber-800 border-amber-200';
+      if (s.includes('shipped to customer')) return 'bg-indigo-100 text-indigo-800 border-indigo-200';
       return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+    }
+
+    function getUsHubStatusInfo(order) {
+      const s = (order.status || '').toLowerCase();
+      if (s.includes('missing') || s.includes('rma')) {
+        return {
+          received: false,
+          receivedText: 'Received at U.S. Facility: NO',
+          receivedClass: 'bg-red-100 text-red-800 border-red-300',
+          pillText: 'Exception Before NYC Hub',
+          pillClass: 'bg-red-50 text-red-700 border-red-200',
+          desc: `Carrier/inventory exception before normal check-in at ${US_FACILITY.name} (${US_FACILITY.address}). Operations has been alerted.`,
+          stepIndex: 1,
+        };
+      }
+      if (order.stage <= 2 || s.includes('pending')) {
+        return {
+          received: false,
+          receivedText: 'Received at U.S. Facility: NO',
+          receivedClass: 'bg-amber-100 text-amber-900 border-amber-300',
+          pillText: 'Still at Shenzhen HQ',
+          pillClass: 'bg-amber-50 text-amber-800 border-amber-200',
+          desc: `Currently at Shenzhen HQ in China. It will ship first to ${US_FACILITY.name} (${US_FACILITY.address}) before forwarding to you.`,
+          stepIndex: 0,
+        };
+      }
+      if (order.stage === 3) {
+        return {
+          received: false,
+          receivedText: 'Received at U.S. Facility: NO (In Transit)',
+          receivedClass: 'bg-sky-100 text-sky-900 border-sky-300',
+          pillText: 'In Transit: China → NYC',
+          pillClass: 'bg-sky-50 text-sky-800 border-sky-200',
+          desc: `Departed Shenzhen HQ and currently in international transit to ${US_FACILITY.name} (${US_FACILITY.address}). Not yet received in New York.`,
+          stepIndex: 1,
+        };
+      }
+      if (order.stage === 4) {
+        return {
+          received: true,
+          receivedText: 'Received at U.S. Facility: YES',
+          receivedClass: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+          pillText: 'At UFACTORY U.S. (NYC)',
+          pillClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          desc: `Arrived and checked in at ${US_FACILITY.name} (${US_FACILITY.address})${order.recvDate && order.recvDate !== '—' ? ` on ${order.recvDate}` : ''}. Ready for domestic dispatch to you.`,
+          stepIndex: 2,
+        };
+      }
+      if (order.stage === 5) {
+        return {
+          received: true,
+          receivedText: 'Received at U.S. Facility: YES (Forwarded)',
+          receivedClass: 'bg-indigo-100 text-indigo-900 border-indigo-300',
+          pillText: 'In Transit: NYC → Customer',
+          pillClass: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+          desc: `Cleared ${US_FACILITY.name} (${US_FACILITY.address}) and currently in transit to ${order.destination}.`,
+          stepIndex: 3,
+        };
+      }
+      return {
+        received: true,
+        receivedText: 'Received at U.S. Facility: YES (Completed)',
+        receivedClass: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+        pillText: 'Delivered to Customer',
+        pillClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        desc: `Processed through ${US_FACILITY.name} (${US_FACILITY.address}) and delivered to ${order.destination}.`,
+        stepIndex: 4,
+      };
     }
 
     function updateClocks() {
@@ -1090,7 +1275,8 @@
         All: all.length,
         'On the way': all.filter(o => /on the way/i.test(o.status)).length,
         'Pending Shipping': all.filter(o => /pending/i.test(o.status)).length,
-        'In Stock': all.filter(o => /in stock/i.test(o.status)).length,
+        'At UFACTORY U.S.': all.filter(o => /in stock/i.test(o.status)).length,
+        'Shipped / Delivered': all.filter(o => /shipped to customer|delivered/i.test(o.status)).length,
         'Issue / Missing': all.filter(o => /missing|delay|rma/i.test(o.status)).length,
       };
 
@@ -1118,7 +1304,8 @@
       return Object.values(orders).filter((o) => {
         if (activeStatusFilter === 'On the way' && !/on the way/i.test(o.status)) return false;
         if (activeStatusFilter === 'Pending Shipping' && !/pending/i.test(o.status)) return false;
-        if (activeStatusFilter === 'In Stock' && !/in stock/i.test(o.status)) return false;
+        if (activeStatusFilter === 'At UFACTORY U.S.' && !/in stock/i.test(o.status)) return false;
+        if (activeStatusFilter === 'Shipped / Delivered' && !/shipped to customer|delivered/i.test(o.status)) return false;
         if (activeStatusFilter === 'Issue / Missing' && !/missing|delay|rma/i.test(o.status)) return false;
 
         if (!q) return true;
@@ -1149,6 +1336,7 @@
 
       tbody.innerHTML = list.slice(0, 150).map((o) => {
         const isSel = o.id === selectedOrderId;
+        const displayStatus = /^in stock$/i.test(o.status) ? 'At U.S. Hub (NYC)' : o.status;
         return `
           <tr onclick="selectOrder('${escapeHtml(o.id)}')" class="cursor-pointer transition-colors ${isSel ? 'bg-orange-50/90 font-semibold' : 'bg-white hover:bg-slate-50'}">
             <td class="py-2 px-3 font-mono font-bold ${isSel ? 'text-orange-700' : 'text-slate-900'}">${escapeHtml(o.id)}</td>
@@ -1157,7 +1345,7 @@
             <td class="py-2 px-3 font-mono text-slate-600">${escapeHtml(o.carrier)} ${o.awb !== '—' ? '• ' + escapeHtml(o.awb) : ''}</td>
             <td class="py-2 px-3 font-mono text-slate-500">${escapeHtml(o.recvDate !== '—' ? o.recvDate : o.shipDate)}</td>
             <td class="py-2 px-3 text-right">
-              <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border ${getTableStatusPill(o.status)}">${escapeHtml(o.status)}</span>
+              <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border ${getTableStatusPill(o.status)}">${escapeHtml(displayStatus)}</span>
             </td>
           </tr>
         `;
@@ -1202,7 +1390,8 @@
       document.getElementById('tracker-email').textContent = order.email;
       document.getElementById('tracker-order-id').textContent = `#${order.id}`;
       document.getElementById('tracker-product-name').textContent = order.product;
-      document.getElementById('tracker-route').textContent = `Origin: ${order.origin} → ${order.destination} | Ordered: ${order.orderDate}`;
+      document.getElementById('tracker-route').textContent =
+        `${order.origin} → UFACTORY U.S. (${US_FACILITY.short}) → ${order.destination} | Ordered: ${order.orderDate}`;
       document.getElementById('tracker-eta').textContent = order.eta;
       document.getElementById('tracker-serial-highlight').textContent = order.trackingNumber;
       document.getElementById('tracker-stage-counter').textContent = `Stage ${order.stage} of ${STAGES.length}`;
@@ -1225,7 +1414,58 @@
 
       const badge = document.getElementById('tracker-status-badge');
       badge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${getStatusBadgeClasses(order.status)}`;
-      badge.textContent = order.status;
+      badge.textContent = /^in stock$/i.test(order.status) ? 'At UFACTORY U.S. (NYC)' : order.status;
+
+      // Render U.S. Facility Handoff Card
+      const hubInfo = getUsHubStatusInfo(order);
+      const hubFlag = document.getElementById('us-hub-received-flag');
+      const hubPill = document.getElementById('us-hub-status-pill');
+      const hubDesc = document.getElementById('us-hub-status-desc');
+      const hubCustDest = document.getElementById('hub-leg-cust-dest');
+
+      if (hubFlag) {
+        hubFlag.className = `inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-mono font-extrabold border ${hubInfo.receivedClass}`;
+        hubFlag.textContent = hubInfo.receivedText;
+      }
+      if (hubPill) {
+        hubPill.className = `inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border ${hubInfo.pillClass}`;
+        hubPill.textContent = hubInfo.pillText;
+      }
+      if (hubDesc) hubDesc.textContent = hubInfo.desc;
+      if (hubCustDest) hubCustDest.textContent = order.destination || 'Customer';
+
+      const flowEls = [
+        document.getElementById('hub-leg-cn'),
+        document.getElementById('hub-transit-1'),
+        document.getElementById('hub-leg-us'),
+        document.getElementById('hub-transit-2'),
+        document.getElementById('hub-leg-cust'),
+      ];
+
+      flowEls.forEach((el, idx) => {
+        if (!el) return;
+        const isDone = idx < hubInfo.stepIndex;
+        const isActive = idx === hubInfo.stepIndex;
+        const isTransit = idx === 1 || idx === 3;
+        const basePad = isTransit ? 'px-2 py-2 text-center' : 'px-2.5 py-2';
+
+        if (isActive) {
+          el.className = `rounded-lg border-2 border-orange-500 ${basePad} bg-orange-50 text-orange-900 shadow-xs`;
+        } else if (isDone) {
+          el.className = `rounded-lg border border-slate-800 ${basePad} bg-slate-900 text-white`;
+        } else {
+          el.className = `rounded-lg border border-slate-200 ${basePad} bg-white text-slate-400`;
+        }
+
+        const innerDivs = el.querySelectorAll('div');
+        if (innerDivs[1]) {
+          innerDivs[1].className = isActive
+            ? 'font-semibold text-orange-950 mt-0.5 truncate'
+            : isDone
+            ? 'font-semibold text-white mt-0.5 truncate'
+            : 'font-semibold text-slate-400 mt-0.5 truncate';
+        }
+      });
 
       const delayBox = document.getElementById('tracker-delay-box');
       if (/delay|missing|rma/i.test(order.status) || order.delayReason) {
@@ -1251,6 +1491,11 @@
           : isDone
           ? 'bg-orange-500 text-white'
           : 'bg-slate-200 text-slate-500';
+        const subClass = isCurrent
+          ? 'text-orange-100'
+          : isDone
+          ? 'text-slate-300'
+          : 'text-slate-400';
 
         return `
           <div class="rounded-lg p-3 ${cardClass}">
@@ -1258,7 +1503,8 @@
               <span class="w-5 h-5 rounded-full font-mono text-[11px] font-bold flex items-center justify-center ${numClass}">${st.id}</span>
               <span class="font-mono text-[10px] uppercase font-bold">${isCurrent ? 'Active' : isDone ? 'Done' : 'Pending'}</span>
             </div>
-            <div class="text-xs font-semibold leading-snug">${escapeHtml(st.label)}</div>
+            <div class="text-xs font-bold leading-snug">${escapeHtml(st.label)}</div>
+            <div class="text-[10px] font-mono mt-0.5 ${subClass}">${escapeHtml(st.sub)}</div>
           </div>
         `;
       }).join('');
@@ -1275,7 +1521,7 @@
     function copyOrderSummary() {
       const o = orders[selectedOrderId];
       if (!o) return;
-      const summary = `UFACTORY #${o.id} (${o.product}) | Status: ${o.status} | Serial #: ${o.trackingNumber} | Control Box: ${o.controlBoxSN} (IP: ${o.ipAddress}) | Courier: ${o.carrier} (${o.awb}) | Carton: ${o.cartonBox} | ETA: ${o.eta}`;
+      const summary = `UFACTORY #${o.id} (${o.product}) | Route: Shenzhen HQ -> UFACTORY U.S. (${US_FACILITY.address}) -> ${o.destination} | Status: ${o.status} (Stage ${o.stage}/${STAGES.length}) | Serial #: ${o.trackingNumber} | Control Box: ${o.controlBoxSN} (IP: ${o.ipAddress}) | Courier: ${o.carrier} (${o.awb}) | Carton: ${o.cartonBox} | ETA: ${o.eta}`;
       if (navigator.clipboard?.writeText) navigator.clipboard.writeText(summary).catch(() => {});
       showToast('Shipping summary copied');
     }
@@ -1285,10 +1531,11 @@
       const o = orders[orderId];
       if (!o) return;
       if (!chatHistories[orderId]) {
+        const hubInfo = getUsHubStatusInfo(o);
         chatHistories[orderId] = [{
           sender: 'ai',
           time: 'Synced',
-          text: `Synced with Order #${o.id} (${o.product}) — Serial # ${o.trackingNumber}. Status: ${o.status} (Stage ${o.stage}/5). ${o.eta}. Ask about arrival timing, courier AWB, control box SN/IP, or carton info.`,
+          text: `Synced with Order #${o.id} (${o.product}) — Serial # ${o.trackingNumber}.\nStatus: ${o.status} (Stage ${o.stage}/${STAGES.length}) • ${hubInfo.receivedText}.\nRoute: Shenzhen HQ → UFACTORY U.S. (${US_FACILITY.address}) → Customer. Ask about U.S. facility arrival, courier AWB, or hardware specs.`,
         }];
       }
     }
@@ -1313,9 +1560,10 @@
 
       const banner = document.getElementById('chat-sync-banner');
       if (banner) {
+        const displayStatus = /^in stock$/i.test(order.status) ? 'At U.S. Hub (NYC)' : order.status;
         banner.innerHTML = `
           <span class="truncate text-slate-200 font-medium">#${escapeHtml(order.id)} • SN: ${escapeHtml(order.trackingNumber)}</span>
-          <span class="shrink-0 px-2 py-0.5 rounded text-[10px] font-bold ${/delay|missing/i.test(order.status) ? 'uf-orange text-white' : 'bg-slate-700 text-orange-300'}">${escapeHtml(order.status)}</span>
+          <span class="shrink-0 px-2 py-0.5 rounded text-[10px] font-bold ${/delay|missing/i.test(order.status) ? 'uf-orange text-white' : 'bg-slate-700 text-orange-300'}">${escapeHtml(displayStatus)}</span>
         `;
       }
 
@@ -1348,14 +1596,23 @@
 
     function generateAiReply(prompt, order) {
       const q = prompt.toLowerCase().trim();
+      const hubInfo = getUsHubStatusInfo(order);
+
       if (/^(hi|hello|hey|good morning|good afternoon|good evening)[\s!.,?]*$/i.test(q)) {
-        return `Hi! I'm UFACTORY ai. I have Order #${order.id} (Serial # ${order.trackingNumber}) pulled up—how can I help with its shipping status or hardware info?`;
+        return `Hi! I'm UFACTORY ai. I have Order #${order.id} (Serial # ${order.trackingNumber}) pulled up—how can I help with its U.S. facility status, shipping timeline, or hardware info?`;
+      }
+      if (
+        q.includes('new york') || q.includes('nyc') || q.includes('u.s.') || q.includes('us ') ||
+        q.includes('america') || q.includes('facility') || q.includes('hub') || q.includes('address') ||
+        q.includes('location') || q.includes('38th') || q.includes('direct') || q.includes('china')
+      ) {
+        return `UFACTORY HQ in Shenzhen, China ships orders first to our American facility at ${US_FACILITY.address}, and from there to your final address.\n\nFor Order #${order.id}: ${hubInfo.receivedText} (Stage ${order.stage}/${STAGES.length}).\n${hubInfo.desc}`;
       }
       if (q.includes('serial') || q.includes('control') || q.includes('ip') || q.includes('hardware') || q.includes('spec')) {
         return `Hardware details for #${order.id} (${order.product}):\n• Serial #: ${order.trackingNumber}\n• Control Box SN: ${order.controlBoxSN}\n• Control Box IP: ${order.ipAddress}\n• Carton Box #: ${order.cartonBox}`;
       }
       if (q.includes('courier') || q.includes('carton') || q.includes('awb') || q.includes('fedex') || q.includes('dhl') || q.includes('ups') || q.includes('track')) {
-        return `Order #${order.id} is assigned to ${order.carrier} (AWB: ${order.awb}), Carton Box: ${order.cartonBox}, Serial #: ${order.trackingNumber}. Ship Date: ${order.shipDate}.`;
+        return `Order #${order.id} is assigned to ${order.carrier} (AWB: ${order.awb}), Carton Box: ${order.cartonBox}, Serial #: ${order.trackingNumber}. Ship Date from Shenzhen HQ to UFACTORY U.S. (${US_FACILITY.short}): ${order.shipDate}.`;
       }
       if (q.includes('delay') || q.includes('missing') || q.includes('lost') || q.includes('late')) {
         if (order.delayReason || /delay|missing/i.test(order.status)) {
@@ -1364,9 +1621,9 @@
         return `Order #${order.id} has no delay or missing alert flagged. Status: ${order.status} (${order.eta}).`;
       }
       if (q.includes('arrive') || q.includes('eta') || q.includes('when') || q.includes('delivery') || q.includes('status')) {
-        return `Order #${order.id} (${order.product}) is "${order.status}" at Stage ${order.stage}/5 (${STAGES[order.stage - 1]?.label}). Timing: ${order.eta}.`;
+        return `Order #${order.id} (${order.product}) is at Stage ${order.stage}/${STAGES.length} (${STAGES[order.stage - 1]?.label}).\n• U.S. Hub (${US_FACILITY.short}): ${hubInfo.receivedText}\n• Timing: ${order.eta}.`;
       }
-      return `For #${order.id} (${order.product} • SN: ${order.trackingNumber}), status is "${order.status}" (${order.eta}). Courier: ${order.carrier} (${order.awb}). Ask about serial/IP details, carton #, or switch to Human Agent.`;
+      return `For #${order.id} (${order.product} • SN: ${order.trackingNumber}), status is "${order.status}" — ${hubInfo.receivedText}. Route: Shenzhen HQ → UFACTORY U.S. (${US_FACILITY.address}) → Customer. Ask about U.S. facility status, serial/IP details, carton #, or switch to Human Agent.`;
     }
 
     function sendMessageText(text) {
@@ -1465,9 +1722,11 @@
           <td class="py-3 px-4">
             <select id="admin-status-${escapeHtml(o.id)}" class="px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg">
               <option value="Pending Shipping" ${/pending/i.test(o.status) ? 'selected' : ''}>Pending Shipping</option>
-              <option value="On the way" ${/on the way/i.test(o.status) ? 'selected' : ''}>On the way</option>
+              <option value="On the way" ${/on the way/i.test(o.status) ? 'selected' : ''}>On the way (to NYC Hub)</option>
+              <option value="In Stock" ${/in stock/i.test(o.status) ? 'selected' : ''}>In Stock (At UFACTORY U.S.)</option>
+              <option value="Shipped to Customer" ${/shipped to customer/i.test(o.status) ? 'selected' : ''}>Shipped to Customer (from NYC)</option>
+              <option value="Delivered" ${/delivered/i.test(o.status) ? 'selected' : ''}>Delivered to Customer</option>
               <option value="Slight Delay" ${/delay/i.test(o.status) ? 'selected' : ''}>Slight Delay</option>
-              <option value="In Stock" ${/in stock/i.test(o.status) ? 'selected' : ''}>In Stock</option>
               <option value="Missing" ${/missing/i.test(o.status) ? 'selected' : ''}>Missing</option>
             </select>
           </td>
@@ -1523,7 +1782,8 @@
         id: rawId,
         product,
         email,
-        origin: 'Shenzhen, China',
+        origin: 'Shenzhen HQ, China',
+        usHub: `${US_FACILITY.name} (${US_FACILITY.address})`,
         destination: dest,
         carrier: 'FedEx',
         awb: 'Pending AWB',
@@ -1536,10 +1796,14 @@
         recvDate: '—',
         stage: 2,
         status: 'Pending Shipping',
-        eta: 'Awaiting Shenzhen Dispatch',
+        eta: 'Awaiting Shenzhen Dispatch to UFACTORY U.S. (NYC)',
         delayReason: '',
         notes: '',
-        updates: [{ time: 'Just now', note: `Order #${rawId} added (Serial #: ${tracking}) and queued at Shenzhen Factory.` }],
+        updates: [{
+          time: 'Just now',
+          note: `Order #${rawId} added (Serial #: ${tracking}) at Shenzhen HQ. Scheduled to ship first to ${US_FACILITY.name} (${US_FACILITY.address}) before delivery to ${dest}.`,
+        }],
+        _usHubMigrated: true,
       };
 
       persistOrders();
@@ -1570,9 +1834,10 @@
         : '';
 
       const nowTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      const stageLabel = STAGES[order.stage - 1]?.label || `Stage ${order.stage}`;
       order.updates.unshift({
         time: nowTime,
-        note: `Owner updated status to "${order.status}" (Stage ${order.stage}/5). Courier: ${order.carrier} | Serial #: ${order.trackingNumber} | ETA: ${order.eta}.`,
+        note: `Owner updated status to "${order.status}" (Stage ${order.stage}/${STAGES.length}: ${stageLabel}). Courier: ${order.carrier} | Serial #: ${order.trackingNumber} | ETA: ${order.eta}.`,
       });
 
       persistOrders();
@@ -1580,7 +1845,7 @@
       chatHistories[orderId].push({
         sender: 'ai',
         time: nowTime,
-        text: `Live update for #${orderId} (SN: ${order.trackingNumber}): Status is now "${order.status}" (Stage ${order.stage}/5). ${order.eta}.`,
+        text: `Live update for #${orderId} (SN: ${order.trackingNumber}): Status is now "${order.status}" (Stage ${order.stage}/${STAGES.length} — ${stageLabel}). ${order.eta}.`,
       });
 
       renderStatusFilters();
